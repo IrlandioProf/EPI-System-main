@@ -16,19 +16,23 @@
     </ul>
   </div>
 {% endif %}
-  <form method="post" enctype="multipart/form-data">
+  <form method="post" enctype="multipart/form-data"  class="form-group">
       {% csrf_token %}
-      <p><label for="id_nome">Nome:</label> {{ form.nome }}</p>
-      <p><label for="id_matricula">Matrícula:</label> {{ form.matricula }}</p>
-      <p><label for="id_email">Email:</label> {{ form.email }}</p>
-      <p><label for="id_telefone">Telefone:</label> {{ form.telefone }}</p>
-      <p><label for="id_setor">Setor:</label> {{ form.setor }}</p>
-      <p><label for="id_cargo">Cargo:</label> {{ form.cargo }}</p>
-      <p><label for="id_data_admissao">Data de Admissão(AAAA-MM-DD):</label> {{ form.data_admissao }}</p>
-      <p><label for="id_observacoes">Observações:</label> {{ form.observacoes }}</p>
-      <p><label for="id_foto_colaborador">Foto:</label> {{ form.foto_colaborador }}</p>
+      <div class="form-grid">
+        <p><label for="id_nome">Nome:</label> {{ form.nome }}</p>
+        <p><label for="id_matricula">Matrícula:</label> {{ form.matricula }}</p>
+        <p><label for="id_email">Email:</label> {{ form.email }}</p>
+        <p><label for="id_telefone">Telefone:</label> {{ form.telefone }}</p>
+        <p><label for="id_setor">Setor:</label> {{ form.setor }}</p>
+        <p><label for="id_cargo">Cargo:</label> {{ form.cargo }}</p>
+        <p><label for="id_data_admissao">Data de Admissão(AAAA-MM-DD):</label> {{ form.data_admissao }}</p>
+        <p><label for="id_observacoes">Observações:</label> {{ form.observacoes }}</p>
+        <p><label for="id_foto_colaborador">Foto:</label> {{ form.foto_colaborador }}</p>
+      </div>
 
-      <button type="submit">Salvar</button>
-      <a href="{% url 'colaboradores:lista' %}">Cancelar</a>
+      <div class="form-actions">
+        <button type="submit">Salvar</button>
+        <a href="{% url 'colaboradores:lista' %}">Cancelar</a>
+      </div>
   </form>
 {% endblock %}

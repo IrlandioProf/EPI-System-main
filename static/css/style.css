@@ -181,3 +181,139 @@ a:hover {
   display: inline; /* Faz o form se comportar como elemento em linha */
   margin: 0;
 }
+/* Paleta principal */
+:root {
+    --primary: #0a9396;
+    --primary-dark: #05686b;
+    --primary-light: #94d2bd;
+    --background: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-dark: #333;
+    --text-light: #555;
+    --border: #d9e2e1;
+    --focus: #0a9396;
+}
+
+/* Reset suave */
+body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: var(--background);
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+}
+
+/* Card do formulário */
+.form-card {
+    background: var(--card-bg);
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Título */
+.form-card h2 {
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: var(--primary-dark);
+}
+
+/* Layout dos campos (label esquerda, input direita) */
+.form-group {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Foco */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.25);
+    outline: none;
+}
+
+/* Botões */
+.btn-submit {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-submit:hover {
+    background: var(--primary-dark);
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .form-group {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group label {
+        margin-bottom: 6px;
+    }
+}
+/* Two-column grid for simple <p> form fields */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 24px;
+    align-items: center;
+}
+.form-grid p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 6px 8px;
+}
+.form-grid p label {
+    min-width: 140px;
+    font-weight: 600;
+    color: var(--text-light);
+}
+.form-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-grid p {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-grid p label {
+        width: auto;
+        margin-bottom: 6px;
+    }
+}
