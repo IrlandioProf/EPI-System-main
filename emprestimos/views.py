@@ -11,6 +11,15 @@ class EmprestimoForm(forms.ModelForm):
     class Meta:
         model = Emprestimo
         fields = ['colaborador', 'epi', 'quantidade', 'previsao_devolucao']
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name, field in self.fields.items():
+            existing = field.widget.attrs.get('class', '')
+            classes = (existing + ' form-control').strip()
+            field.widget.attrs.update({'class': classes})
+        # Make previsao_devolucao use a native date input when possible
+        if 'previsao_devolucao' in self.fields:
+            self.fields['previsao_devolucao'].widget.attrs.update({'type': 'date'})
 
 @login_required
 def listar_emprestimos(request):

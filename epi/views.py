@@ -11,6 +11,12 @@ class EPIForm(forms.ModelForm):
         widgets = {
             'validade': forms.DateInput(attrs={'type': 'date'}),
         }
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name, field in self.fields.items():
+            existing = field.widget.attrs.get('class', '')
+            classes = (existing + ' form-control').strip()
+            field.widget.attrs.update({'class': classes})
 
 @login_required
 def listar_epis(request):

@@ -317,3 +317,29 @@ body {
         margin-bottom: 6px;
     }
 }
+
+/* Form control utility for uniform inputs */
+.form-control {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-errors {
+    color: #c0392b;
+    font-size: 13px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}

@@ -4,8 +4,21 @@
 <h2>{{ titulo }}</h2>
 <form method="POST" class="form-group">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Salvar</button>
-    <a href="{% url 'listar_epis' %}">Cancelar</a>
+        <div class="form-grid">
+            {% for field in form %}
+                <div class="form-field{% if field.name == 'descricao' %} full-width{% endif %}">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+                    {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <br><br><br>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">Salvar</button>
+            <a href="{% url 'listar_epis' %}">Cancelar</a>
+        </div>
 </form>
 {% endblock %}
